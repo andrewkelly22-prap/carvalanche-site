@@ -2,7 +2,7 @@ CARVALANCHE: FACT SHEET
 
 Outrun the avalanche.
 
-Developer: Happy Acorn Studio (Andrew Kelly), Ohio, USA. A one-person studio.
+Developer: Andrew Kelly, Ohio, USA. Made by one person.
 Release: Thursday 19 November 2026, on the App Store: https://carvalanche.com/go/press/
 Also playable in a web browser at https://carvalanche.com/play/
 Platforms: iPhone and iPad (iOS 15 or later), and any modern web browser.
