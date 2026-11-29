@@ -1,4 +1,4 @@
-# Security contact for Carvalanche and Happy Acorn Studio (RFC 9116).
+# Security contact for Carvalanche (RFC 9116).
 # Please read the policy first: https://carvalanche.com/security.html
 Contact: mailto:hello@carvalanche.com
 Expires: 2027-10-30T00:00:00.000Z
