@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8DDRG6BFNN.com.andrewkelly.powderline"],
+        "components": [
+          { "/": "/play/*", "?": { "friends": "*" }, "comment": "Friends Challenge invites open the app" },
+          { "/": "/play/*", "?": { "result": "*" }, "comment": "A friend's score opens the app" }
+        ]
+      }
+    ]
+  }
+}
