@@ -6,7 +6,7 @@ Developer: Andrew Kelly, Ohio, USA. Made by one person.
 Release: Thursday 19 November 2026, on the App Store: https://carvalanche.com/go/press/
 Also playable in a web browser at https://carvalanche.com/play/
 Platforms: iPhone and iPad (iOS 15 or later), and any modern web browser.
-Price: free. No ads, no in-app purchases at launch, no accounts.
+Price: free to play. No ads, no accounts. Optional in-app purchases through Apple (from version 1.1): one-time design packs (looks only) and packs of snowflakes, the game's own currency, which also buys power-up upgrades and revives. Nothing is random, and everything snowflakes buy can be earned by skiing.
 Privacy: collects no data at all (App Store label: Data Not Collected).
 Download size: about 3 MB.
 Age rating: 4+

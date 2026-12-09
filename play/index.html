@@ -14,10 +14,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Carvalanche" />
     <title>Carvalanche</title>
-    <script type="module" crossorigin src="./assets/index-DWhnnkub.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/dist-CMedSjkm.js">
+    <script type="module" crossorigin src="./assets/index-BVkwZyY-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/dist-62TeNfsI.js">
+    <link rel="modulepreload" crossorigin href="./assets/definitions-DlpntO5o.js">
     <link rel="modulepreload" crossorigin href="./assets/definitions-BdWVgBTV.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-1ftYLpgd.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D3JJyLY8.css">
   </head>
   <body>
     <!-- The 3D drawing: VoiceOver skips it; the card and the top bar carry the words. -->
@@ -28,6 +29,9 @@
       <span id="hud-middle">❄ 0</span>
       <span id="hud-right"></span>
     </div>
+    <div id="ghost-gap" hidden aria-live="off"></div>
+    <!-- Race emotes: the player's 4 favourite emotes, only in Friends Challenge runs (December 5th, 2026). -->
+    <div id="race-emotes" hidden></div>
     <!-- Power-ups on now, each with a bar that runs down. -->
     <div id="powers-on" aria-live="polite"></div>
     <!-- This run's progress on the three quests (9 November 2026). -->
@@ -80,8 +84,18 @@
         </div>
         <div class="lobby-side right">
           <button id="open-quests" class="tile" type="button"><span class="tile-icon" aria-hidden="true">🎯</span>Quests<span id="quest-badge" class="badge" aria-hidden="true"></span></button>
+          <button id="open-friends" class="tile" type="button" hidden><span class="tile-icon" aria-hidden="true">🤝</span>Crew</button>
           <button id="open-settings" class="tile" type="button"><span class="tile-icon" aria-hidden="true">⚙️</span>Settings</button>
         </div>
+        </div>
+
+        <!-- A friend's ghost from a link: race a see-through copy of their run on the same mountain. -->
+        <div id="ghost-invite" hidden>
+          <p id="ghost-invite-text"></p>
+          <div class="row">
+            <button id="ghost-race" type="button">👻 Race the ghost</button>
+            <button id="ghost-dismiss" type="button">Not now</button>
+          </div>
         </div>
 
         <div class="lobby-bottom">
@@ -98,7 +112,9 @@
         <div id="result">
           <p id="result-big"></p>
           <p id="result-detail"></p>
+          <button id="send-ghost" type="button" hidden>👻 Challenge a friend</button>
         </div>
+
         <button id="again" class="primary" type="button">Go again</button>
         <button id="go-home" type="button">Home</button>
       </section>
@@ -138,12 +154,48 @@
         </div>
 
         <p id="daily-prize"></p>
+        <p id="daily-spring" class="daily-spring" hidden></p>
         <div id="daily-tries" aria-label="Your tries today"></div>
         <button id="daily-start" class="primary" type="button"></button>
         <p id="daily-next"></p>
         <div class="row">
           <button id="share" type="button" hidden>Share</button>
           <button id="close-daily" type="button">Back</button>
+        </div>
+      </section>
+
+      <!-- Ski Crews (rough internal beta, behind FRIENDS_BETA; filled in by src/crewsUi.ts). The home screen's Crew tile opens it. -->
+      <section id="crews" hidden aria-label="Ski Crews"></section>
+
+      <!-- Friends Challenge (rough internal beta, behind FRIENDS_BETA in src/friends.ts). -->
+      <section id="friends" hidden aria-labelledby="friends-title">
+        <div class="title-row">
+          <h1 id="friends-title">Friends Challenge</h1>
+          <span id="friends-code" class="daily-number"></span>
+        </div>
+        <p class="tagline" id="friends-time"></p>
+        <p id="friends-result" hidden></p>
+        <div id="friends-board"></div>
+        <p id="friends-prize" class="note"></p>
+        <button id="friends-start" class="primary" type="button"></button>
+        <p id="friends-note" class="note" role="status"></p>
+        <div class="row">
+          <button id="friends-invite" type="button">Invite friends</button>
+          <button id="friends-send" type="button" hidden>Send my score</button>
+        </div>
+        <button id="friends-paste" type="button">📋 Paste a friend's invite or score</button>
+        <details id="friends-type">
+          <summary>Type a code instead</summary>
+          <div class="row">
+            <input id="friends-add" autocomplete="off" spellcheck="false" aria-label="A friend's challenge code or score code" />
+            <button id="friends-add-go" type="button">Add</button>
+          </div>
+        </details>
+        <a id="friends-open-app" class="button-link" hidden>Open in the Carvalanche app</a>
+        <div class="row friends-nav">
+          <button id="open-crews" type="button" hidden>Ski Crews</button>
+          <button id="friends-new" type="button" hidden>New challenge</button>
+          <button id="close-friends" type="button">Back</button>
         </div>
       </section>
 
@@ -191,6 +243,17 @@
         </div>
 
         <div class="group">
+          <h2>Graphics</h2>
+          <div class="segments" role="radiogroup" aria-label="Graphics">
+            <button type="button" role="radio" data-graphics="auto">Auto</button>
+            <button type="button" role="radio" data-graphics="saver">Saver</button>
+            <button type="button" role="radio" data-graphics="standard">Standard</button>
+            <button type="button" role="radio" data-graphics="fancy">Fancy</button>
+          </div>
+          <p class="note" id="graphics-status"></p>
+        </div>
+
+        <div class="group">
           <h2>Pick a mountain</h2>
           <label for="seed">Mountain code</label>
           <div class="row">
@@ -200,6 +263,16 @@
           <p id="seed-hint">Each code builds its own made-up mountain. A resort's name won't give you that resort.</p>
           <div class="levels" id="levels"></div>
           <button id="ski-free" type="button">Ski this mountain</button>
+        </div>
+
+        <div class="group" id="friends-join-group" hidden>
+          <h2>Friends Challenge</h2>
+          <label for="friends-join">Challenge code</label>
+          <div class="row">
+            <input id="friends-join" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="PINE-7K3Q" />
+            <button id="friends-join-go" type="button">Join</button>
+          </div>
+          <p class="note" id="friends-join-note" role="status"></p>
         </div>
 
         <div class="group">
@@ -213,13 +286,19 @@
           <button id="how-to-play" type="button">Play the quick lesson again</button>
         </div>
 
+        <div class="group" id="bought-group" hidden>
+          <h2>What I've bought</h2>
+          <ul id="bought-list"></ul>
+          <p class="note">Paid through Apple. For a refund, ask Apple at reportaproblem.apple.com.</p>
+        </div>
+
         <div class="group">
           <h2>Your progress</h2>
           <button id="reset" class="danger" type="button">Reset progress</button>
           <p class="note" id="reset-note" hidden></p>
         </div>
 
-        <p class="about">Carvalanche <span id="app-version"></span><br /><a href="support.html" target="_blank" rel="noopener">Help</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="credits.html" target="_blank" rel="noopener">Credits</a><br />No ads, no accounts. Everything stays on this device.</p>
+        <p class="about">Carvalanche <span id="app-version"></span><br /><a href="support.html" target="_blank" rel="noopener">Help</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="credits.html" target="_blank" rel="noopener">Credits</a><span id="rate-link" hidden> · <a href="https://apps.apple.com/app/id6828711495?action=write-review" target="_blank" rel="noopener">Rate</a></span><br />No ads, no accounts. <span id="about-data">Everything stays on this device.</span></p>
         <button id="close-settings" class="primary" type="button">Done</button>
       </section>
 
@@ -235,7 +314,7 @@
       <section id="shop" hidden>
         <div class="title-row">
           <h1>Your skier</h1>
-          <span id="shop-wallet" class="wallet"></span>
+          <span class="wallet-row"><span id="shop-wallet" class="wallet"></span><button id="get-tokens" class="pill" type="button" hidden>Get ❄</button></span>
         </div>
         <div class="rider-pick" role="radiogroup" aria-label="Ride on">
           <button id="ride-ski" type="button" role="radio">⛷️ Skis</button>
@@ -248,6 +327,23 @@
           <button id="buy" class="buy" type="button" hidden></button>
           <button id="close-shop" class="primary" type="button">Done</button>
         </div>
+      </section>
+
+      <!-- Packs of ❄ (update 1.1), behind a grown-up check. Nobody has to buy: everything can be earned by skiing. -->
+      <section id="tokens" hidden aria-labelledby="tokens-title">
+        <div class="title-row">
+          <h1 id="tokens-title">Get snowflakes</h1>
+          <span id="tokens-wallet" class="wallet"></span>
+        </div>
+        <p class="how">Everything in the chalet can be earned by skiing: runs, quests and the Daily Challenge all give ❄. These packs are for grown-ups to buy, through Apple.</p>
+        <div id="gate" class="group">
+          <h2>Grown-ups only</h2>
+          <p id="gate-question"></p>
+          <div id="gate-answers" class="gate-answers"></div>
+        </div>
+        <div id="token-packs" class="token-packs" hidden></div>
+        <p id="tokens-note" class="how" role="status"></p>
+        <button id="close-tokens" class="primary" type="button">Back</button>
       </section>
     </div>
 
