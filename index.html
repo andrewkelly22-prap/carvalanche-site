@@ -13,7 +13,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Carvalanche · Ski and snowboard game for iPhone and iPad</title>
-    <meta name="description" content="Carvalanche: a one-thumb skiing and snowboarding game for iPhone and iPad. Carve, flip and outrun the avalanche, with a new Daily Challenge every day. No ads, no accounts, no data collected." />
+    <meta name="description" content="Carvalanche: a one-thumb skiing and snowboarding game for iPhone and iPad. Carve, flip and outrun the avalanche, on the snow or on the Moon, with two new Daily Challenges every day. No ads, no accounts, no data collected." />
     <meta name="theme-color" content="#7cc3f2" />
     <link rel="canonical" href="https://carvalanche.com/" />
     <!-- Safari on iPhone and iPad offers the app in a strip at the top. -->
@@ -21,7 +21,7 @@
     <link rel="icon" type="image/png" href="icon-192.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta property="og:title" content="Carvalanche: ski and snowboard game" />
-    <meta property="og:description" content="Carve, flip and outrun the avalanche. A new Daily Challenge every day." />
+    <meta property="og:description" content="Carve, flip and outrun the avalanche, on the snow or on the Moon. Two new Daily Challenges every day." />
     <meta property="og:image" content="https://carvalanche.com/img/01-avalanche.jpg" />
     <style>
       :root {
@@ -131,21 +131,28 @@
       }
       .shots {
         display: flex;
-        justify-content: center;
         gap: 16px;
-        margin: 34px 0;
+        /* Room round the pictures, or their soft shadows are cut off in a box. */
+        margin: 18px -16px 0;
         overflow-x: auto;
-        padding: 4px 4px 12px;
+        padding: 16px 20px 48px;
         scroll-snap-type: x mandatory;
       }
       .shots img {
         flex: none;
-        width: min(260px, 70vw);
+        width: min(212px, 60vw);
         aspect-ratio: 1206 / 2622;
         border-radius: 28px;
         border: 6px solid #fff;
         box-shadow: 0 12px 28px rgba(0, 40, 90, 0.22);
         scroll-snap-align: center;
+      }
+      /* Centred when they all fit. (Centring the row itself hid the first ones on phones, where no swipe reached them.) */
+      .shots img:first-child {
+        margin-left: auto;
+      }
+      .shots img:last-child {
+        margin-right: auto;
       }
       .features {
         display: grid;
@@ -157,6 +164,11 @@
         border-radius: 24px;
         background: var(--card);
         border: 1px solid var(--line);
+      }
+      @media (min-width: 780px) {
+        .feature.big {
+          grid-column: span 2;
+        }
       }
       .feature h2 {
         margin: 0 0 4px;
@@ -207,15 +219,20 @@
       </header>
 
       <section class="shots" aria-label="Screenshots">
+        <img src="img/11-moon.jpg" alt="A skier on the Moon, with purple crystals, craters and a blue planet in a black sky" loading="lazy" />
         <img src="img/01-avalanche.jpg" alt="A skier racing downhill through pine trees with the avalanche close behind" loading="lazy" />
         <img src="img/02-flip.jpg" alt="A skier mid back flip off a snow ramp" loading="lazy" />
         <img src="img/06-daily.jpg" alt="The Daily Challenge screen: three goals, each ticked off with a star and a snowflake prize" loading="lazy" />
       </section>
 
       <section class="features">
+        <div class="feature big">
+          <h2>🚀 New: ski the Moon</h2>
+          <p>A whole second world, free for everyone. Lighter gravity, so jumps go higher and last longer, with launch pads, craters, crystals and 24 Moon Mission stars.</p>
+        </div>
         <div class="feature">
-          <h2>📅 A new Daily Challenge</h2>
-          <p>One numbered mountain a day, the same for everyone, with three goals: collect snowflakes, jump a fallen tree, land a double back flip. Three tries, three stars and a big snowflake prize. Share your stars with friends.</p>
+          <h2>📅 Two Daily Challenges</h2>
+          <p>Two mountains a day, one on the snow and one on the Moon, the same for everyone. Each has three goals, three tries, three stars and a big snowflake prize. Share your stars with friends.</p>
         </div>
         <div class="feature">
           <h2>👍 One-thumb skiing</h2>
@@ -227,7 +244,7 @@
         </div>
         <div class="feature">
           <h2>🎿 Your skier, your style</h2>
-          <p>Collect snowflakes and dress up in the chalet: ski as a penguin, fox, bear, bunny or yeti, with jackets, hats and a crown, on skis or a snowboard.</p>
+          <p>Collect snowflakes and dress up in the Locker: ride as an astronaut or a green martian, a penguin, fox, bear, bunny or yeti, on skis or a snowboard.</p>
         </div>
       </section>
 
