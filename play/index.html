@@ -16,13 +16,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Carvalanche" />
     <title>Carvalanche</title>
-    <script type="module" crossorigin src="./assets/index-Csu1L9Ae.js"></script>
+    <script type="module" crossorigin src="./assets/index-C_aXs-He.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/dist-CWs7hSYu.js">
     <link rel="modulepreload" crossorigin href="./assets/definitions-SkoswUOv.js">
     <link rel="modulepreload" crossorigin href="./assets/definitions-CEWMPoWI.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D3JJyLY8.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CbKc8QZS.css">
   </head>
   <body>
+    <!-- Over everything until the game works (style.css): its words only show on a slow connection. -->
+    <div id="loading"><b>Carvalanche</b><span>Loading…</span><a href="">Taking a while. Try again</a></div>
     <!-- The 3D drawing: VoiceOver skips it; the card and the top bar carry the words. -->
     <div id="game" aria-hidden="true"></div>
 
@@ -47,9 +49,9 @@
         <p id="crash-title"></p>
         <p id="crash-reason"></p>
       </div>
-      <!-- Keep going? A revive for snowflakes, offered for a few seconds. -->
+      <!-- Keep going? A revive for snowflakes. It waits for an answer: no countdown. -->
       <div id="revive" hidden>
-        <button id="revive-yes" type="button"><span class="revive-ring" aria-hidden="true"></span><span class="revive-words">Keep going?</span><span id="revive-price" class="revive-price"></span></button>
+        <button id="revive-yes" type="button"><span class="revive-words">Keep going?</span><span id="revive-price" class="revive-price"></span></button>
         <button id="revive-no" type="button">No thanks</button>
       </div>
     </div>
@@ -70,13 +72,21 @@
           <button id="wallet" class="chip" type="button"></button>
         </div>
 
-        <!-- The Daily Challenge ticket: one numbered mountain a day, three goals. Opens its own screen. -->
-        <button id="challenge" class="ticket" type="button">
-          <span id="challenge-time" class="ticket-time"></span>
-          <span class="ticket-label">📅 Daily Challenge <span id="challenge-number"></span><span id="challenge-record" hidden></span></span>
-          <span id="challenge-name" class="ticket-name"></span>
-          <span class="ticket-row"><span id="challenge-stars" class="ticket-stars"></span><span id="challenge-prize" class="ticket-prize"></span><span id="challenge-info" class="ticket-info"></span></span>
-        </button>
+        <!-- The Daily Challenge ticket: START skis today's mountain in one tap; anywhere else on it opens the details
+             (Andrew, December 26th, 2026: "easier to find and start. I feel like I never see it"). It's always the chosen
+             mountain's own Daily: red on Snow, night blue on the Moon, three tries and a prize each. -->
+        <div id="lobby-tasks">
+          <div id="ticket" class="ticket">
+            <span id="challenge-time" class="ticket-time"></span>
+            <button id="challenge" class="ticket-open" type="button">
+              <span class="ticket-label"><span id="challenge-kind">📅 Daily </span><span id="challenge-place" class="wide-only">Challenge </span><span id="challenge-number"></span><span id="challenge-record" hidden></span></span>
+              <span id="challenge-name" class="ticket-name"></span>
+              <span class="ticket-row"><span id="challenge-stars" class="ticket-stars"></span><span id="challenge-prize" class="ticket-prize"></span></span>
+            </button>
+            <button id="challenge-start" class="ticket-start" type="button"><b>START</b><small id="challenge-info"></small></button>
+          </div>
+          <button id="home-missions" class="mission-strip" type="button" hidden></button>
+        </div>
 
         <div class="lobby-sides">
         <div class="lobby-side left">
@@ -85,7 +95,7 @@
           <button id="open-records" class="tile" type="button"><span class="tile-icon" aria-hidden="true">🏆</span>Top runs</button>
         </div>
         <div class="lobby-side right">
-          <button id="open-quests" class="tile" type="button"><span class="tile-icon" aria-hidden="true">🎯</span>Quests<span id="quest-badge" class="badge" aria-hidden="true"></span></button>
+          <button id="open-quests" class="tile" type="button"><span class="tile-icon" aria-hidden="true">🎯</span><span class="long-label">Challenges</span><span id="quest-badge" class="badge" aria-hidden="true"></span></button>
           <button id="open-friends" class="tile" type="button" hidden><span class="tile-icon" aria-hidden="true">🤝</span>Crew</button>
           <button id="open-settings" class="tile" type="button"><span class="tile-icon" aria-hidden="true">⚙️</span>Settings</button>
         </div>
@@ -101,9 +111,18 @@
         </div>
 
         <div class="lobby-bottom">
-          <div class="ride-switch" role="radiogroup" aria-label="Skis or snowboard">
-            <button id="home-ski" type="button" role="radio">⛷️ Skis</button>
-            <button id="home-board" type="button" role="radio">🏂 Board</button>
+          <div id="lobby-picks">
+            <!-- Worlds (December 25th, 2026): until one is chosen, a card that has you skiing the new one in one tap; then a switch. -->
+            <button id="world-card" type="button" hidden>
+              <span class="world-pic" aria-hidden="true"></span>
+              <span class="world-words"><small>New world · Free</small><b id="world-card-name"></b></span>
+              <span class="world-go" aria-hidden="true">GO</span>
+            </button>
+            <div id="world-switch" class="ride-switch" role="radiogroup" aria-label="World" hidden></div>
+            <div class="ride-switch" role="radiogroup" aria-label="Skis or snowboard">
+              <button id="home-ski" type="button" role="radio">⛷️ Skis</button>
+              <button id="home-board" type="button" role="radio">🏂 Board</button>
+            </div>
           </div>
           <button id="ski" class="play" type="button">SKI!</button>
         </div>
@@ -118,14 +137,62 @@
         </div>
 
         <button id="again" class="primary" type="button">Go again</button>
+        <!-- What else there is to do on the mountain just skied: its own Daily while there's a star still to win; on the Moon,
+             after that, the next Moon Mission. -->
+        <button id="after-daily" class="task-strip daily" type="button" hidden></button>
+        <button id="after-mission" class="task-strip moon" type="button" hidden></button>
+        <button id="after-missions" class="mission-strip" type="button" hidden></button>
         <button id="go-home" type="button">Home</button>
       </section>
 
+      <!-- Challenges: everything there is to do, in one place and one tap from the home screen. Nothing to play is kept in
+           Settings any more (Andrew, December 26th, 2026: "should [not] be buried behind settings menus"). -->
       <section id="quests-screen" hidden aria-labelledby="quests-title">
-        <h1 id="quests-title">Quests</h1>
-        <p class="note">Do one in a single run for extra ❄. New ones come after each run.</p>
-        <ul id="quest-list"></ul>
-        <button id="close-quests" class="primary" type="button">Done</button>
+        <div class="title-row top-bar">
+          <button id="close-quests" class="back-arrow" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h1 id="quests-title">Challenges</h1>
+        </div>
+        <button id="hub-daily" class="task-strip daily" type="button"></button>
+        <button id="hub-moon-daily" class="task-strip daily" type="button" hidden></button>
+        <button id="hub-missions" class="mission-strip" type="button"></button>
+        <button id="hub-friends" class="task-strip friends" type="button" hidden></button>
+        <div class="hub-group">
+          <h2>Quests</h2>
+          <p class="note">Do one in a single run for extra ❄. New ones come after each run.</p>
+          <ul id="quest-list"></ul>
+        </div>
+        <details id="pick-mountain" class="hub-group">
+          <summary>🏔️ Pick a mountain</summary>
+          <label for="seed">Mountain code</label>
+          <div class="row">
+            <input id="seed" maxlength="24" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="seed-hint" />
+            <button id="new-seed" type="button">New</button>
+          </div>
+          <p id="seed-hint">Each code builds its own made-up mountain. A resort's name won't give you that resort.</p>
+          <div class="levels" id="levels"></div>
+          <button id="ski-free" type="button">Ski this mountain</button>
+        </details>
+        <details id="friends-join-group" class="hub-group" hidden>
+          <summary>🔑 I have a friend's code</summary>
+          <label for="friends-join">Challenge code</label>
+          <div class="row">
+            <input id="friends-join" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="PINE-7K3Q" />
+            <button id="friends-join-go" type="button">Join</button>
+          </div>
+          <p class="note" id="friends-join-note" role="status"></p>
+        </details>
+      </section>
+
+      <!-- Moon Missions (src/missions.ts): eight goals only the Moon has, three stars each. -->
+      <section id="missions" hidden aria-labelledby="missions-title">
+        <div class="title-row top-bar">
+          <button id="close-missions" class="back-arrow" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h1 id="missions-title">Moon Missions</h1>
+          <span id="missions-stars" class="missions-stars"></span>
+        </div>
+        <p class="note">Earn each star in a single run on the Moon.</p>
+        <ul id="mission-list"></ul>
+        <div class="card-foot"><button id="missions-start" class="primary" type="button"></button></div>
       </section>
 
       <section id="powers" hidden aria-labelledby="powers-title">
@@ -133,7 +200,7 @@
           <h1 id="powers-title">Power-ups</h1>
           <span id="powers-wallet" class="wallet"></span>
         </div>
-        <p class="note">Grab them on the slope. Each upgrade makes one last longer.</p>
+        <p class="note">Grab them on the slope. Each upgrade makes one last longer. In the Daily<span id="powers-friends"> and friend races</span>, they last the same for everyone.</p>
         <ul id="power-list"></ul>
         <button id="close-powers" class="primary" type="button">Done</button>
       </section>
@@ -143,6 +210,8 @@
           <h1 id="daily-title">Daily Challenge</h1>
           <span id="daily-number" class="daily-number"></span>
         </div>
+        <!-- Two Dailies a day, one for each mountain (filled in when this copy of the game has the Moon). -->
+        <div id="daily-places" class="ride-switch" role="radiogroup" aria-label="Mountain" hidden></div>
         <p class="tagline" id="daily-date"></p>
 
         <div id="daily-result" hidden>
@@ -171,7 +240,8 @@
 
       <!-- Friends Challenge (rough internal beta, behind FRIENDS_BETA in src/friends.ts). -->
       <section id="friends" hidden aria-labelledby="friends-title">
-        <div class="title-row">
+        <div class="title-row top-bar">
+          <button id="close-friends" class="back-arrow" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <h1 id="friends-title">Friends Challenge</h1>
           <span id="friends-code" class="daily-number"></span>
         </div>
@@ -197,7 +267,6 @@
         <div class="row friends-nav">
           <button id="open-crews" type="button" hidden>Ski Crews</button>
           <button id="friends-new" type="button" hidden>New challenge</button>
-          <button id="close-friends" type="button">Back</button>
         </div>
       </section>
 
@@ -256,28 +325,6 @@
         </div>
 
         <div class="group">
-          <h2>Pick a mountain</h2>
-          <label for="seed">Mountain code</label>
-          <div class="row">
-            <input id="seed" maxlength="24" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="seed-hint" />
-            <button id="new-seed" type="button">New</button>
-          </div>
-          <p id="seed-hint">Each code builds its own made-up mountain. A resort's name won't give you that resort.</p>
-          <div class="levels" id="levels"></div>
-          <button id="ski-free" type="button">Ski this mountain</button>
-        </div>
-
-        <div class="group" id="friends-join-group" hidden>
-          <h2>Friends Challenge</h2>
-          <label for="friends-join">Challenge code</label>
-          <div class="row">
-            <input id="friends-join" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="PINE-7K3Q" />
-            <button id="friends-join-go" type="button">Join</button>
-          </div>
-          <p class="note" id="friends-join-note" role="status"></p>
-        </div>
-
-        <div class="group">
           <h2>How to play</h2>
           <ul class="controls">
             <li><span aria-hidden="true">👆</span>Slide your thumb left or right to carve; lift it to go straight</li>
@@ -313,25 +360,30 @@
         <button id="close-records" class="primary" type="button">Done</button>
       </section>
 
-      <section id="shop" hidden>
+      <section id="shop" hidden aria-labelledby="shop-title">
         <div class="title-row">
-          <h1>Your skier</h1>
-          <span class="wallet-row"><span id="shop-wallet" class="wallet"></span><button id="get-tokens" class="pill" type="button" hidden>Get ❄</button></span>
+          <h1 id="shop-title">Locker</h1>
+          <span class="shop-money"><span id="shop-wallet" class="wallet"></span><button id="get-tokens" class="pill" type="button" hidden>Get ❄</button></span>
         </div>
-        <div class="rider-pick" role="radiogroup" aria-label="Ride on">
-          <button id="ride-ski" type="button" role="radio">⛷️ Skis</button>
-          <button id="ride-board" type="button" role="radio">🏂 Snowboard</button>
+        <!-- One kind of kit at a time (Andrew, December 26th, 2026: "it is very messy"); the tabs are filled in by main.ts. -->
+        <div id="shop-tabs" role="tablist" aria-label="Kit"></div>
+        <div id="shop-page" role="tabpanel" aria-labelledby="shop-title">
+          <div class="rider-pick" role="radiogroup" aria-label="Skis or snowboard">
+            <button id="ride-ski" type="button" role="radio">⛷️ Skis</button>
+            <button id="ride-board" type="button" role="radio">🏂 Snowboard</button>
+          </div>
+          <div id="shop-items"></div>
         </div>
-        <p class="how">Tap anything to try it on.</p>
-        <div id="shop-items"></div>
-        <div class="row">
-          <p id="pack-note" class="how" role="status" hidden></p>
-          <button id="buy" class="buy" type="button" hidden></button>
-          <button id="close-shop" class="primary" type="button">Done</button>
+        <div class="shop-foot">
+          <p id="pack-note" role="status"></p>
+          <div class="row">
+            <button id="buy" class="buy" type="button" hidden></button>
+            <button id="close-shop" class="primary" type="button">Done</button>
+          </div>
         </div>
       </section>
 
-      <!-- Packs of ❄ (update 1.1), behind a grown-up check. Nobody has to buy: ❄ are earned by skiing too (design packs are only sold). -->
+      <!-- Packs of ❄ (update 1.1), behind a grown-up check. Nobody has to buy: ❄ are earned by skiing too (only the Holiday Pack is sold for money). -->
       <section id="tokens" hidden aria-labelledby="tokens-title">
         <div class="title-row">
           <h1 id="tokens-title">Get snowflakes</h1>
